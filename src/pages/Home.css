@@ -514,3 +514,839 @@
         font-size: 29px;
     }
 }
+
+/* =========================================
+   PREMIUM SERVICES ARCHITECTURAL BANNER
+========================================= */
+
+.home-services-banner {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 1120px;
+    height: 150px;
+
+    margin: 0 auto 22px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(116, 164, 211, 0.35);
+    border-radius: 9px;
+
+    background:
+        radial-gradient(ellipse at center,
+            rgba(35, 85, 133, 0.55),
+            transparent 70%),
+        linear-gradient(115deg,
+            #071a30,
+            #12375b 50%,
+            #071a30);
+
+    box-shadow:
+        0 12px 30px rgba(9, 43, 80, 0.14),
+        inset 0 0 35px rgba(90, 150, 205, 0.08);
+}
+
+/* LEFT ARCHITECTURAL SKETCH */
+
+.home-services-banner::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    left: 0;
+    top: 0;
+
+    width: 31%;
+    height: 100%;
+
+    opacity: 0.58;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 150' fill='none' stroke='%23b8d2eb' stroke-width='1.1'%3E%3Cpath d='M15 125 L15 66 L95 15 L175 66 L175 125 M15 66 L95 66 L175 66 M45 125 V83 H78 V125 M105 125 V83 H145 V125 M95 15 V5 M5 130 H190 M30 135 L160 135'/%3E%3Cpath d='M20 61 L95 10 L180 61 M25 70 L95 20 L170 70 M55 82 L55 125 M115 82 L115 125 M135 82 L135 125 M85 130 V145 M95 130 V145 M185 66 L195 61' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: contain;
+}
+
+/* RIGHT ARCHITECTURAL SKETCH */
+
+.home-services-banner::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    right: 0;
+    top: 0;
+
+    width: 31%;
+    height: 100%;
+
+    opacity: 0.58;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 150' fill='none' stroke='%23b8d2eb' stroke-width='1.1'%3E%3Cpath d='M20 125 L20 65 L85 40 L155 55 L155 125 M20 65 L85 85 L155 55 M85 40 V85 M45 75 V110 H72 V84 M105 75 V110 H135 V67 M10 130 H175 M35 135 H165'/%3E%3Cpath d='M85 40 L85 25 L155 40 L155 55 M155 55 L180 46 L180 120 M165 60 L190 52 L190 125 M30 68 L85 48 L145 62 M85 85 V125 M95 88 V125 M145 58 V125' stroke-dasharray='3 3'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: contain;
+}
+
+/* CENTRAL TITLE */
+
+.home-services-banner h2 {
+    position: relative;
+    z-index: 2;
+
+    margin: 0;
+    padding: 12px 25px;
+
+    color: #ffffff;
+
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(34px, 4vw, 49px);
+    font-weight: 900;
+
+    letter-spacing: 2px;
+    line-height: 1.1;
+
+    text-align: center;
+
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+/* SERVICES DESCRIPTION */
+
+.home-services-description {
+    margin: 0 auto 28px;
+}
+
+/* =========================================
+   MOBILE SERVICES CAROUSEL
+========================================= */
+
+@media (max-width: 700px) {
+
+    .home-services-banner {
+        height: 112px;
+        margin-bottom: 17px;
+        border-radius: 7px;
+    }
+
+    .home-services-banner::before,
+    .home-services-banner::after {
+        width: 34%;
+        opacity: 0.48;
+    }
+
+    .home-services-banner h2 {
+        font-size: clamp(25px, 7vw, 33px);
+        letter-spacing: 1.5px;
+        padding: 10px;
+    }
+
+    .home-services-description {
+        margin-bottom: 20px;
+    }
+
+    /* Horizontal scrolling track */
+
+    .home-services-preview .home-services-track {
+        display: flex;
+
+        flex-direction: row;
+        flex-wrap: nowrap;
+
+        gap: 15px;
+
+        width: 100%;
+        max-width: none;
+
+        margin: 0;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        padding: 3px 1px 16px;
+
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scroll-padding-left: 1px;
+
+        -webkit-overflow-scrolling: touch;
+
+        scrollbar-width: none;
+    }
+
+    .home-services-preview .home-services-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Individual mobile cards */
+
+    .home-services-preview .home-preview-card {
+        flex: 0 0 84%;
+        width: 84%;
+        min-width: 0;
+
+        display: flex;
+        flex-direction: column;
+
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+
+        border-radius: 10px;
+    }
+
+    .home-services-preview .home-preview-card-image {
+        height: 190px;
+        flex-shrink: 0;
+    }
+
+    .home-services-preview .home-preview-card-content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 17px;
+    }
+
+    .home-services-preview .home-preview-card-content h3 {
+        font-size: 17px;
+        line-height: 1.4;
+        margin-bottom: 9px;
+    }
+
+    .home-services-preview .home-preview-card-content>p {
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    .home-services-preview .home-card-link {
+        margin-top: auto;
+    }
+
+    .home-services-preview .home-preview-action {
+        margin-top: 20px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .home-services-banner {
+        height: 100px;
+    }
+
+    .home-services-preview .home-preview-card {
+        flex-basis: 88%;
+        width: 88%;
+    }
+
+    .home-services-preview .home-preview-card-image {
+        height: 170px;
+    }
+
+    .home-services-preview .home-preview-card-content {
+        padding: 15px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-services-preview .home-services-track {
+        scroll-behavior: auto;
+    }
+}
+
+/* OUR SERVICES HEADING */
+
+.home-services-heading {
+    max-width: 780px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.home-services-heading h2 {
+    margin: 10px 0 12px;
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    color: #102f50;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.home-services-heading p {
+    margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+    .home-services-heading {
+        margin-bottom: 24px;
+    }
+
+    .home-services-heading h2 {
+        font-size: 29px;
+    }
+}
+
+/* =====================================
+   PROJECTS HEADING — MATCH SERVICES
+===================================== */
+
+.home-projects-heading {
+    max-width: 780px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.home-projects-heading h2 {
+    margin: 10px 0 12px;
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    color: #102f50;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+@media (max-width: 700px) {
+    .home-projects-heading {
+        margin-bottom: 24px;
+    }
+
+    .home-projects-heading h2 {
+        font-size: 29px;
+    }
+}
+
+/* =========================================
+   HOME ABOUT — PREMIUM SECTION
+========================================= */
+
+.home-about-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    padding: 60px 8%;
+    background: #f5f9fd;
+}
+
+/* ABOUT TOP CENTER HEADING */
+
+.home-about-heading {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.home-about-heading .home-section-label {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #075db3;
+    font-family: "Archivo", sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.home-about-heading h2 {
+    margin: 10px 0 12px;
+    color: #102f50;
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.home-about-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #61758b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ABOUT IMAGE + CONTENT LAYOUT */
+
+.home-about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(30px, 5vw, 70px);
+    width: 100%;
+}
+
+/* ABOUT IMAGE */
+
+.home-about-image {
+    position: relative;
+    min-width: 0;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #dce8f3;
+}
+
+.home-about-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-image-label {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    padding: 9px 13px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 4px;
+    background: rgba(5, 25, 52, .65);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* ABOUT CONTENT */
+
+.home-about-content {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+}
+
+.home-about-content h2 {
+    margin: 10px 0 16px;
+    color: #092b50;
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(36px, 4vw, 49px);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.home-about-content h2 strong {
+    display: block;
+    color: #0866c6;
+    font-weight: 900;
+}
+
+.home-about-content>p {
+    max-width: 520px;
+    margin: 0 0 25px;
+    color: #61758b;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* ABOUT BUTTON */
+
+.home-about-content .home-preview-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 12px 21px;
+    border: 1px solid #075db3;
+    border-radius: 5px;
+    background: #075db3;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.home-about-content .home-preview-button:hover {
+    transform: translateY(-2px);
+    background: #004a9a;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .home-about-preview {
+        padding: 55px 6%;
+    }
+
+    .home-about-layout {
+        gap: 30px;
+    }
+
+    .home-about-image {
+        height: 350px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .home-about-preview {
+        padding: 45px 6%;
+    }
+
+    .home-about-heading {
+        margin-bottom: 22px;
+    }
+
+    .home-about-heading .home-section-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .home-about-heading h2 {
+        font-size: 29px;
+    }
+
+    .home-about-heading p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .home-about-layout {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .home-about-image {
+        height: 260px;
+        border-radius: 9px;
+    }
+
+    .home-about-content h2 {
+        margin: 10px 0 13px;
+        font-size: clamp(30px, 7.5vw, 37px);
+        line-height: 1.16;
+        letter-spacing: -0.8px;
+    }
+
+    .home-about-content>p {
+        margin-bottom: 19px;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .home-about-preview {
+        padding: 40px 5%;
+    }
+
+    .home-about-image {
+        height: 220px;
+    }
+
+    .home-about-content h2 {
+        font-size: 28px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .home-about-content .home-preview-button {
+        transition: none;
+    }
+}
+
+/* =========================================
+   HOME PROJECTS — MOBILE AUTO CAROUSEL
+========================================= */
+
+@media (max-width: 700px) {
+
+    .home-projects-preview .home-projects-track {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 15px;
+
+        width: 100%;
+        max-width: none;
+        margin: 0;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        padding: 3px 1px 16px;
+
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scroll-padding-left: 1px;
+
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .home-projects-preview .home-projects-track::-webkit-scrollbar {
+        display: none;
+    }
+
+    .home-projects-preview .home-preview-card {
+        flex: 0 0 84%;
+        width: 84%;
+        min-width: 0;
+
+        display: flex;
+        flex-direction: column;
+
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+
+        border-radius: 10px;
+    }
+
+    .home-projects-preview .home-preview-card-image {
+        height: 190px;
+        flex-shrink: 0;
+    }
+
+    .home-projects-preview .home-preview-card-content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .home-projects-preview .home-preview-card-content h3 {
+        font-size: 17px;
+        line-height: 1.4;
+        margin-bottom: 9px;
+    }
+
+    .home-projects-preview .home-card-link {
+        margin-top: auto;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .home-projects-preview .home-preview-card {
+        flex-basis: 88%;
+        width: 88%;
+    }
+
+    .home-projects-preview .home-preview-card-image {
+        height: 170px;
+    }
+
+    .home-projects-preview .home-preview-card-content {
+        padding: 15px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .home-projects-preview .home-projects-track {
+        scroll-behavior: auto;
+    }
+}
+
+/* =========================================
+   HOME ABOUT — MUSHAD BLUEPRINT ANIMATION
+   Same visual style as About page intro
+========================================= */
+
+.home-about-image {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Same About page background */
+    background:
+        radial-gradient(ellipse at 50% 45%,
+            rgba(8, 102, 198, 0.12),
+            transparent 55%),
+        linear-gradient(135deg,
+            #f5f9fd,
+            #e8f1f9 55%,
+            #f6f9fc);
+}
+
+/* Architectural blueprint and grid lines */
+.home-about-image::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    opacity: 0.3;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(7, 93, 179, 0.12) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(7, 93, 179, 0.12) 1px,
+            transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' fill='none' stroke='%23075db3' stroke-width='1.4'%3E%3Cpath d='M20 450V220L110 145L200 220V450M110 145V450M200 450V220L290 150L380 220V450M290 150V450M420 450V120L520 45L620 120V450M520 45V450M620 450V130L720 55L780 105V450'/%3E%3Cpath d='M0 450H800M35 220H200M220 220H380M420 120H620M640 130H780'/%3E%3Cpath d='M70 450V285H150V450M245 450V285H335V450M460 450V245H570V450M650 450V250H740V450'/%3E%3C/svg%3E");
+
+    background-size:
+        45px 45px,
+        45px 45px,
+        800px 500px;
+
+    background-position:
+        center,
+        center,
+        right bottom;
+
+    background-repeat:
+        repeat,
+        repeat,
+        no-repeat;
+
+    animation: homeBlueprintMove 25s linear infinite alternate;
+}
+
+/* Subtle foreground overlay */
+.home-about-image::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(90deg,
+            rgba(245, 249, 253, 0.78),
+            rgba(245, 249, 253, 0.3),
+            rgba(245, 249, 253, 0.78));
+}
+
+/* MUSHAD image-filled typography */
+.home-about-mushad-word {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+
+    margin: 0;
+    color: transparent;
+
+    font-family: "Lato", sans-serif;
+    font-size: clamp(58px, 10vw, 145px);
+    font-weight: 950;
+    line-height: 1;
+    letter-spacing: -0.075em;
+    white-space: nowrap;
+    text-align: center;
+
+    background-image: url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2200&q=90"
+        );
+
+    background-size: 160% auto;
+    background-position: 0% 50%;
+    background-repeat: repeat-x;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: homeMushadImageMove 18s linear infinite alternate;
+}
+
+/* Moving construction image */
+@keyframes homeMushadImageMove {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+/* Moving blueprint sketch */
+@keyframes homeBlueprintMove {
+    from {
+        background-position: center, center, right bottom;
+    }
+
+    to {
+        background-position: center, center, left bottom;
+    }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .home-about-mushad-word {
+        font-size: clamp(55px, 11vw, 105px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .home-about-mushad-word {
+        font-size: clamp(48px, 12vw, 76px);
+        letter-spacing: -0.07em;
+        padding: 8px;
+        background-size: 180% auto;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+    .home-about-mushad-word {
+        font-size: clamp(43px, 11.5vw, 55px);
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .home-about-mushad-word,
+    .home-about-image::before {
+        animation: none;
+    }
+}
+
+/* Slightly wider Home About image box */
+
+.home-about-image {
+    width: 105%;
+}
+
+@media (max-width: 700px) {
+    .home-about-image {
+        width: 100%;
+    }
+}

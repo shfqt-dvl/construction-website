@@ -1243,3 +1243,58 @@
         margin-top: 8px;
     }
 }
+
+/* =====================================
+   ABOUT PAGE — SECTION HEADING
+===================================== */
+
+.about-section-heading {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 55px 20px 35px;
+    text-align: center;
+}
+
+.about-section-heading>span {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #0866c6;
+    font-family: "Archivo", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.about-section-heading h2 {
+    margin: 10px 0 12px;
+    color: #102f50;
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+.about-section-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #61758b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .about-section-heading {
+        margin-bottom: 28px;
+    }
+
+    .about-section-heading h2 {
+        font-size: 29px;
+    }
+
+    .about-section-heading p {
+        font-size: 13px;
+    }
+}

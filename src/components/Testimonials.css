@@ -468,11 +468,18 @@
     }
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE TESTIMONIAL CAROUSEL
+================================= */
 
 @media (max-width: 600px) {
+
     .testimonials-section {
         padding: 65px 18px;
+    }
+
+    .testimonials-heading {
+        margin-bottom: 27px;
     }
 
     .testimonials-heading h2 {
@@ -483,14 +490,45 @@
         font-size: 13px;
     }
 
+    /* HORIZONTAL REVIEW CAROUSEL */
+
     .testimonials-grid {
-        grid-template-columns: 1fr;
-        gap: 13px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 14px;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 3px 1px 12px;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
     }
 
-    .review-card {
-        min-height: 140px;
+    .testimonials-grid::-webkit-scrollbar {
+        display: none;
     }
+
+    /* ONE CARD AT A TIME */
+
+    .review-card {
+        flex: 0 0 100%;
+        width: 100%;
+        min-width: 0;
+        min-height: 155px;
+        box-sizing: border-box;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        padding: 20px;
+    }
+
+    .review-card:hover {
+        transform: none;
+    }
+
+    /* SHARE EXPERIENCE */
 
     .share-experience-bar {
         align-items: flex-start;
@@ -524,5 +562,9 @@
     .review-modal-overlay,
     .review-modal {
         animation: none;
+    }
+
+    .testimonials-grid {
+        scroll-behavior: auto;
     }
 }

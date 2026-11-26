@@ -1260,3 +1260,173 @@
     margin-top: 0 !important;
     margin-bottom: 25px !important;
 }
+
+/* =========================================
+   MOBILE COMPACT PRODUCT FILTER
+========================================= */
+
+/* Desktop: keep existing filters unchanged */
+
+.products-mobile-filter-wrap {
+    width: 100%;
+}
+
+.products-mobile-filter-toggle {
+    display: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .products-mobile-filter-wrap {
+        position: relative;
+        width: 100%;
+        margin: 0 auto 22px;
+        z-index: 10;
+    }
+
+    /* Compact filter button */
+
+    .products-mobile-filter-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        width: 100%;
+        min-height: 48px;
+        padding: 0 16px;
+
+        border: 1px solid #d8e3ef;
+        border-radius: 7px;
+
+        background: #ffffff;
+        color: #092b50;
+
+        font-family: "Lato", sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+
+        cursor: pointer;
+    }
+
+    .products-filter-toggle-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #075db3;
+    }
+
+    /* Hide filters until button is clicked */
+
+    .products-mobile-filter-wrap .products-filter-list {
+        display: none;
+
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+
+        width: 100%;
+        padding: 12px;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+
+        border: 1px solid #dce6f0;
+        border-radius: 9px;
+
+        background: #ffffff;
+        box-shadow: 0 12px 30px rgba(9, 43, 80, 0.14);
+    }
+
+    /* Show popup */
+
+    .products-mobile-filter-wrap .products-filter-list.is-open {
+        display: grid;
+    }
+
+    /* Individual filter buttons */
+
+    .products-mobile-filter-wrap .products-filter {
+        width: 100%;
+        min-height: 40px;
+        padding: 9px 7px;
+
+        border-radius: 5px;
+
+        font-size: 12px;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   MOBILE FILTER ICON INSIDE SEARCH BAR
+========================================= */
+
+/* Desktop: icon hidden */
+.products-filter-icon {
+    display: none;
+}
+
+.products-mobile-filter-dropdown {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    .products-toolbar {
+        position: relative;
+        z-index: 20;
+    }
+
+    .products-search {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .products-filter-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        margin-left: 5px;
+        padding: 0;
+        border: none;
+        border-left: 1px solid #dce3eb;
+        background: transparent;
+        color: #092b50;
+        cursor: pointer;
+    }
+
+    .products-mobile-filter-dropdown {
+        position: absolute;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        top: calc(100% + 10px);
+        right: 0;
+        width: min(100%, 340px);
+        padding: 13px;
+        border: 1px solid #dce3eb;
+        border-radius: 9px;
+        background: #ffffff;
+        box-shadow: 0 12px 30px rgba(9, 43, 80, 0.16);
+        z-index: 50;
+    }
+
+    .products-mobile-filter-dropdown .products-filter {
+        width: 100%;
+        min-height: 40px;
+        padding: 9px 7px;
+        border-radius: 5px;
+        font-size: 12px;
+    }
+
+    /* Hide desktop filter row on mobile */
+    .products-filter-list {
+        display: none !important;
+    }
+}

@@ -1,4 +1,4 @@
-
+import { useEffect, useRef } from "react";
 import {
     Star,
     ArrowUpRight,
@@ -48,6 +48,50 @@ function Testimonials() {
             text: "A useful store for building materials and hardware requirements. The product selection makes it easier to explore different options.",
         },
     ];
+    const testimonialsTrackRef = useRef(null);
+
+    useEffect(() => {
+        const track = testimonialsTrackRef.current;
+        if (!track) return;
+
+        const mobileQuery = window.matchMedia("(max-width: 600px)");
+        const reducedMotionQuery = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        if (!mobileQuery.matches || reducedMotionQuery.matches) return;
+
+        const interval = window.setInterval(() => {
+            const cards = Array.from(
+                track.querySelectorAll(".review-card")
+            );
+
+            if (cards.length < 2) return;
+
+            let currentIndex = 0;
+            let smallestDistance = Infinity;
+
+            cards.forEach((card, index) => {
+                const distance = Math.abs(
+                    card.offsetLeft - track.scrollLeft
+                );
+
+                if (distance < smallestDistance) {
+                    smallestDistance = distance;
+                    currentIndex = index;
+                }
+            });
+
+            const nextIndex = (currentIndex + 1) % cards.length;
+
+            track.scrollTo({
+                left: cards[nextIndex].offsetLeft - cards[0].offsetLeft,
+                behavior: "smooth",
+            });
+        }, 4500);
+
+        return () => window.clearInterval(interval);
+    }, []);
 
     const openGoogleReview = () => {
         window.open(
@@ -83,7 +127,10 @@ function Testimonials() {
                     <span className="feedback-line"></span>
                 </div>
 
-                <div className="testimonials-grid">
+                <div
+                    className="testimonials-grid"
+                    ref={testimonialsTrackRef}
+                >
                     {reviews.map((item) => (
                         <div className="review-card" key={item.name}>
                             <div className="review-card-top">
